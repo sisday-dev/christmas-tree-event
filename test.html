@@ -29,25 +29,25 @@
         position: fixed; left: 0; right: 0; top: 0;
         padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 0;
         pointer-events: none;
-        display: flex; flex-direction: column; align-items: center;
+        display: flex; flex-direction: column; align-items: flex-start;
         z-index: 5;
       }
-      .title-block { text-align: center; text-shadow: 0 2px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+      .title-block { text-align: left; text-shadow: 0 2px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
       .title-block h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #fff7e0; }
       .title-block p { margin: 1px 0 0; font-size: 10px; color: #c8d2de; }
       .counter-card {
         margin-top: 6px;
-        width: min(92vw, 320px);
+        width: min(82vw, 300px);
         background: rgba(8, 15, 28, 0.42);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 10px;
         padding: 6px 12px 7px;
         pointer-events: auto;
       }
-      .counter-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+      .counter-row { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; }
       #count-num { font-size: 26px; font-weight: 800; line-height: 1; color: #ffd968; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
       .counter-goal { font-size: 14px; color: #aeb9c6; font-weight: 600; }
-      .counter-label { text-align: center; font-size: 10px; color: #93a3b5; margin-top: 1px; }
+      .counter-label { text-align: left; font-size: 10px; color: #93a3b5; margin-top: 1px; }
       .progress {
         margin-top: 5px; height: 6px; border-radius: 6px;
         background: rgba(255,255,255,0.13);
@@ -63,11 +63,11 @@
         position: absolute; inset: 0;
         background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(4,8,16,.55) calc(10% - 1px), rgba(4,8,16,.55) 10%);
       }
-      .gauge { margin-top: 4px; text-align: center; font-size: 12px; font-weight: 600; color: #f0e7cf; }
+      .gauge { margin-top: 4px; text-align: left; font-size: 12px; font-weight: 600; color: #f0e7cf; }
       .gauge b { color: #ffd968; }
-      .mychip { margin-top: 2px; text-align: center; font-size: 11px; color: #aeb9c6; }
+      .mychip { margin-top: 2px; text-align: left; font-size: 11px; color: #aeb9c6; }
       .mychip b { color: #ffd968; }
-      .conn { margin-top: 1px; text-align: center; font-size: 9px; color: #7e8fa3; }
+      .conn { margin-top: 1px; text-align: left; font-size: 9px; color: #7e8fa3; }
       .conn .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5b6b7d; margin-right: 4px; vertical-align: 1px; }
       .conn.on .dot { background: #57d977; }
 
@@ -119,10 +119,10 @@
       }
       #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-      /* ---------- 마일스톤 옆쪽 토스트 (우측 상단, 음소거 버튼 아래) ---------- */
+      /* ---------- 마일스톤 옆쪽 토스트 (상단 중앙 — 우측 참여자 패널과 겹치지 않게) ---------- */
       #milestone-toast {
-        position: fixed; z-index: 35; right: 12px;
-        top: calc(env(safe-area-inset-top, 0px) + 68px);
+        position: fixed; z-index: 35; left: 50%; transform: translateX(-50%);
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
         width: min(72vw, 250px);
         background: rgba(10, 18, 32, 0.94);
         border: 1px solid rgba(255, 217, 104, 0.55);
@@ -134,7 +134,7 @@
       #milestone-toast.show { opacity: 1; }
       #milestone-toast b { display: block; font-size: 15px; font-weight: 800; color: #ffd968; }
       #milestone-toast span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: #f0e7cf; }
-      body.test-mode #milestone-toast { top: calc(env(safe-area-inset-top, 0px) + 104px); }
+      body.test-mode #milestone-toast { top: calc(env(safe-area-inset-top, 0px) + 48px); }
 
       /* ---------- 우측 참여자 통계 패널 ---------- */
       #stats-panel {
@@ -456,24 +456,23 @@
         bell(1567.98, 0.6, 1.2, 0.12);
       }
 
-      /* ---------- 배경음악: Deck the Halls 루프 (퍼블릭 도메인, Web Audio 합성) ---------- */
-      /* 징글벨보다 빠르고 경쾌한 곡으로 교체 — 1박 0.27초, 한 루프 32박 ≈ 8.6초 */
-      var BGM_BEAT = 0.27;
-      /* 멜로디 [주파수, 박자] — G A B C / B A G F# / G A B C / D C B A / G A B C / B A G F# / E D E F# / G(4박) */
+      /* ---------- 배경음악: 징글벨 후렴 루프 (퍼블릭 도메인, Web Audio 합성) ---------- */
+      /* Deck the Halls는 트리 노래 같지 않다는 지적 → 가장 익숙한 징글벨로 복귀, 더 빠르고 신나게 */
+      var BGM_BEAT = 0.25; /* 1박 = 0.25초, 한 루프 32박 = 8초 */
+      /* 멜로디 [주파수, 박자] — E E E / E E E / E G C D E(온음표) / F F F F / F E E E / E D D E / D(2박) G(2박) */
       var BGM_MELODY = [
-        [392.00, 1], [440.00, 1], [493.88, 1], [523.25, 1],
-        [493.88, 1], [440.00, 1], [392.00, 1], [369.99, 1],
-        [392.00, 1], [440.00, 1], [493.88, 1], [523.25, 1],
-        [587.33, 1], [523.25, 1], [493.88, 1], [440.00, 1],
-        [392.00, 1], [440.00, 1], [493.88, 1], [523.25, 1],
-        [493.88, 1], [440.00, 1], [392.00, 1], [369.99, 1],
-        [329.63, 1], [293.66, 1], [329.63, 1], [369.99, 1],
-        [392.00, 4]
+        [329.63, 1], [329.63, 1], [329.63, 2],
+        [329.63, 1], [329.63, 1], [329.63, 2],
+        [329.63, 1], [392.00, 1], [261.63, 1], [293.66, 1], [329.63, 4],
+        [349.23, 1], [349.23, 1], [349.23, 1], [349.23, 1],
+        [349.23, 1], [329.63, 1], [329.63, 1], [329.63, 1],
+        [329.63, 1], [293.66, 1], [293.66, 1], [329.63, 1],
+        [293.66, 2], [392.00, 2]
       ];
-      /* 마디별 베이스 [루트, 5도] — 한 마디에 루트 2박 + 5도 2박으로 통통 튀게 (C G C G C G C C) */
+      /* 마디별 베이스 [루트, 5도] — 한 마디에 루트 2박 + 5도 2박으로 통통 튀게 (C C C C F C G C) */
       var BGM_BASS = [
-        [130.81, 98.00], [98.00, 146.83], [130.81, 98.00], [98.00, 146.83],
-        [130.81, 98.00], [98.00, 146.83], [130.81, 98.00], [130.81, 98.00]
+        [130.81, 98.00], [130.81, 98.00], [130.81, 98.00], [130.81, 98.00],
+        [174.61, 130.81], [130.81, 98.00], [98.00, 146.83], [130.81, 98.00]
       ];
       var bgmStarted = false, bgmTimer = null, bgmNextStart = 0;
       function bgmNoteAt(freq, when, dur, vol) {
@@ -1361,14 +1360,22 @@
       }
       /* 완공 진행률 (0~1) — 구경꾼 빈도·규모·구성에 반영 */
       function visitProgress() { return Math.min(1, state.count / GOAL); }
-      function spawnVisitorGroup(force) {
+      function spawnVisitorGroup(force, angle, crowd) {
         if (!scene) return;
         var maxG = 2 + Math.floor(visitProgress() * 3);
         if (!force && visitors.length >= maxG) return;
-        var ang = pickVisitorAngle();
-        var r0 = VISIT_SPAWN_R_MIN + Math.random() * (VISIT_SPAWN_R_MAX - VISIT_SPAWN_R_MIN);
+        var ang = (typeof angle === 'number') ? angle : pickVisitorAngle();
+        /* 완공 소집은 가까이서 등장해 빨리 모이게 (19~21), 일반 방문은 광장 가장자리(24~27) */
+        var r0 = crowd
+          ? 19 + Math.random() * 2
+          : VISIT_SPAWN_R_MIN + Math.random() * (VISIT_SPAWN_R_MAX - VISIT_SPAWN_R_MIN);
         var p = visitProgress();
-        var soloP = 0.55 - p * 0.25, familyP = 0.30 + p * 0.15;
+        var soloP, familyP;
+        if (crowd) {
+          soloP = 0.2; familyP = 0.45; /* 완공 인파: 2인 그룹 위주 */
+        } else {
+          soloP = 0.55 - p * 0.25; familyP = 0.30 + p * 0.15;
+        }
         var roll = Math.random();
         var kind = roll < soloP ? 'solo' : (roll < soloP + familyP ? 'family' : 'pair');
         var grp = new THREE.Group();
@@ -1404,13 +1411,22 @@
         visitors.length = 0;
         renderer.shadowMap.needsUpdate = true;
       }
-      /* 완공 소집: 최대 6그룹까지 채움 (기존 max보다 1 많음) */
+      /* 완공 소집: 트리 주위를 빙 둘러 12그룹까지 채움 (2인 그룹 위주, 약 20명) */
       function gatherCompletionVisitors() {
-        var guard = 0;
-        while (visitors.length < 6 && guard < 12) {
-          guard++;
+        var target = 12, slots = 12;
+        var offsets = [0, 0.18, -0.18, 0.36, -0.36, 0.54, -0.54];
+        for (var i = 0; i < slots && visitors.length < target; i++) {
+          var baseAng = (i / slots) * Math.PI * 2;
+          var ang = baseAng;
+          if (!angleClear(ang)) {
+            var found = false;
+            for (var k = 1; k < offsets.length; k++) {
+              if (angleClear(baseAng + offsets[k])) { ang = baseAng + offsets[k]; found = true; break; }
+            }
+            if (!found) ang = baseAng;
+          }
           var before = visitors.length;
-          spawnVisitorGroup(true);
+          spawnVisitorGroup(true, ang, true);
           if (visitors.length === before) break;
         }
         visitors.forEach(function (v) { if (v.state === 'look') v.stay = true; });
