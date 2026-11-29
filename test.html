@@ -472,8 +472,10 @@
 
       /* ---------- 배경음악: SomaFM 크리스마스 라디오 24시간 스트림 (실제 크리스마스 음악) ---------- */
       /* 합성 징글벨이 단조롭다는 지적 → 실제 크리스마스 노래가 24시간 나오는 인터넷 라디오로 교체.
-         스트림이 안 되면 합성 징글벨로 자동 전환 (fallback). */
+         직접 MP3 파일(미 해병대 밴드 연주, 퍼블릭 도메인) 우선 — 외부 스트림이 막혀도 재생됨.
+         MP3 실패 시 SomaFM 크리스마스 라디오로 전환, 전부 실패 시 합성 징글벨로 자동 전환 (fallback). */
       var RADIO_URLS = [
+        'https://archive.org/download/JingleBells_903/jingle_bells.mp3',
         'https://ice5.somafm.com/christmas-128-mp3',
         'https://ice6.somafm.com/christmas-128-mp3'
       ];
@@ -483,6 +485,7 @@
           radioEl = document.getElementById('radio-bgm');
           if (radioEl) {
             radioEl.volume = 0.6;
+            radioEl.loop = true;
             radioEl.addEventListener('error', function () {
               if (radioUrlIdx + 1 < RADIO_URLS.length) {
                 radioUrlIdx++;
