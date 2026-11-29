@@ -307,7 +307,7 @@
     </button>
 
     <!-- 배경음악: SomaFM 크리스마스 라디오 24시간 스트림 (실제 크리스마스 음악) -->
-    <audio id="radio-bgm" preload="none" crossorigin="anonymous"></audio>
+    <audio id="radio-bgm" preload="none"></audio>
 
     <aside id="stats-panel" aria-label="참여자 통계">
       <div class="stats-head">👥 참여자 TOP 10</div>
@@ -507,9 +507,12 @@
         if (!r || radioFailed) return false;
         if (!r.src) r.src = RADIO_URLS[radioUrlIdx];
         r.muted = !!state.muted;
-        var p = r.play();
-        if (p && p.catch) p.catch(function () { /* 자동재생 차단 — 다음 터치 때 재시도 */ });
         radioStarted = true;
+        var p = r.play();
+        if (p && p.catch) p.catch(function () {
+          /* 재생 실패 시 다음 터치 때 재시도할 수 있게 표시 초기화 */
+          radioStarted = false;
+        });
         return true;
       }
 
@@ -2173,7 +2176,8 @@
           setBgmMuted(state.muted);
           if (!state.muted) { ensureAudio(); playJingle(); startBgm(); }
         });
-        document.addEventListener('pointerdown', function () { ensureAudio(); startBgm(); }, { once: true });
+        /* 첫 터치뿐 아니라 매 터치마다 startBgm 재시도 — 라디오 재생 실패 시 다음 터치로 복구 */
+        document.addEventListener('pointerdown', function () { ensureAudio(); startBgm(); });
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
