@@ -306,6 +306,9 @@
       <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
     </button>
 
+    <!-- 배경음악: SomaFM 크리스마스 라디오 24시간 스트림 (실제 크리스마스 음악) -->
+    <audio id="radio-bgm" preload="none" crossorigin="anonymous"></audio>
+
     <aside id="stats-panel" aria-label="참여자 통계">
       <div class="stats-head">👥 참여자 TOP 10</div>
       <ol id="stats-list"></ol>
@@ -433,9 +436,6 @@
           if (audioCtx.state === 'suspended') { audioCtx.resume(); }
         }
       }
-      function setBgmMuted(m) {
-        if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(m ? 0 : 1, audioCtx.currentTime, 0.05);
-      }
       function bell(freq, startAt, dur, vol, dest) {
         if (!audioCtx) return;
         var t = audioCtx.currentTime + startAt;
@@ -470,8 +470,50 @@
         bell(1567.98, 0.6, 1.2, 0.12);
       }
 
-      /* ---------- 배경음악: 징글벨 후렴 루프 (퍼블릭 도메인, Web Audio 합성) ---------- */
-      /* Deck the Halls는 트리 노래 같지 않다는 지적 → 가장 익숙한 징글벨로 복귀, 더 빠르고 신나게 */
+      /* ---------- 배경음악: SomaFM 크리스마스 라디오 24시간 스트림 (실제 크리스마스 음악) ---------- */
+      /* 합성 징글벨이 단조롭다는 지적 → 실제 크리스마스 노래가 24시간 나오는 인터넷 라디오로 교체.
+         스트림이 안 되면 합성 징글벨로 자동 전환 (fallback). */
+      var RADIO_URLS = [
+        'https://ice5.somafm.com/christmas-128-mp3',
+        'https://ice6.somafm.com/christmas-128-mp3'
+      ];
+      var radioEl = null, radioStarted = false, radioFailed = false, radioUrlIdx = 0;
+      function getRadioEl() {
+        if (!radioEl) {
+          radioEl = document.getElementById('radio-bgm');
+          if (radioEl) {
+            radioEl.volume = 0.6;
+            radioEl.addEventListener('error', function () {
+              if (radioUrlIdx + 1 < RADIO_URLS.length) {
+                radioUrlIdx++;
+                radioEl.src = RADIO_URLS[radioUrlIdx];
+                radioEl.play().catch(function () { /* 무시 — fallback이 처리 */ });
+              } else {
+                radioFailed = true;
+                startSynthBgm();
+              }
+            });
+          }
+        }
+        return radioEl;
+      }
+      function setBgmMuted(m) {
+        var r = getRadioEl();
+        if (r) r.muted = !!m;
+        if (bgmGain && audioCtx) bgmGain.gain.setTargetAtTime(m ? 0 : 1, audioCtx.currentTime, 0.05);
+      }
+      function startRadioBgm() {
+        var r = getRadioEl();
+        if (!r || radioFailed) return false;
+        if (!r.src) r.src = RADIO_URLS[radioUrlIdx];
+        r.muted = !!state.muted;
+        var p = r.play();
+        if (p && p.catch) p.catch(function () { /* 자동재생 차단 — 다음 터치 때 재시도 */ });
+        radioStarted = true;
+        return true;
+      }
+
+      /* ---------- 합성 징글벨 (라디오 스트림 실패 시 fallback) ---------- */
       var BGM_BEAT = 0.25; /* 1박 = 0.25초, 한 루프 32박 = 8초 */
       /* 멜로디 [주파수, 박자] — E E E / E E E / E G C D E(온음표) / F F F F / F E E E / E D D E / D(2박) G(2박) */
       var BGM_MELODY = [
@@ -521,14 +563,24 @@
         var waitMs = Math.max(100, (bgmNextStart - audioCtx.currentTime - 0.25) * 1000);
         bgmTimer = setTimeout(scheduleBgmLoop, waitMs);
       }
-      function startBgm() {
-        if (bgmStarted || state.muted) return;
+      function startSynthBgm() {
+        if (bgmStarted) return;
         ensureAudio();
         if (!audioCtx || !bgmGain) return;
-        if (audioCtx.state === 'suspended') { setTimeout(startBgm, 500); return; }
+        if (audioCtx.state === 'suspended') { setTimeout(startSynthBgm, 500); return; }
         bgmStarted = true;
         bgmNextStart = audioCtx.currentTime + 0.1;
         scheduleBgmLoop();
+      }
+      function startBgm() {
+        if (state.muted) return;
+        if (!radioStarted) { startRadioBgm(); return; }
+        var r = getRadioEl();
+        if (r && !radioFailed && r.paused) {
+          r.play().catch(function () { /* 무시 */ });
+          return;
+        }
+        if (radioFailed) startSynthBgm();
       }
 </script>
     <script>
@@ -1428,14 +1480,20 @@
       /* 완공 소집: 트리 주위를 빙 둘러 12그룹까지 채움 (2인 그룹 위주, 약 20명) */
       function gatherCompletionVisitors() {
         var target = 12, slots = 12;
-        var offsets = [0, 0.18, -0.18, 0.36, -0.36];
+        var offsets = [0, 0.12, -0.12, 0.24, -0.24];
         var usedAngles = visitors.map(function (v) { return v.angle; });
-        function angFree(a) {
-          if (!angleClear(a)) return false;
+        /* 완공 인파는 장애물 기준을 완화 (±0.15rad) — 벤치 옆에 서는 건 자연스러움.
+           대신 그룹끼리는 0.42rad 이상 떨어지게 해서 겹치지 않게 함. */
+        function angFreeCrowd(a) {
+          for (var j = 0; j < VISIT_BLOCKED.length; j++) {
+            var d0 = Math.abs(a - VISIT_BLOCKED[j]) % (Math.PI * 2);
+            if (d0 > Math.PI) d0 = Math.PI * 2 - d0;
+            if (d0 < 0.15) return false;
+          }
           for (var i = 0; i < usedAngles.length; i++) {
             var d = Math.abs(a - usedAngles[i]) % (Math.PI * 2);
             if (d > Math.PI) d = Math.PI * 2 - d;
-            if (d < 0.5) return false; /* 이미 배치된 그룹과 0.5rad(약 29°) 이상 떨어지게 */
+            if (d < 0.42) return false; /* 이미 배치된 그룹과 0.42rad(약 24°) 이상 떨어지게 */
           }
           return true;
         }
@@ -1443,7 +1501,20 @@
           var baseAng = (i / slots) * Math.PI * 2;
           var ang = null;
           for (var k = 0; k < offsets.length; k++) {
-            if (angFree(baseAng + offsets[k])) { ang = baseAng + offsets[k]; break; }
+            if (angFreeCrowd(baseAng + offsets[k])) { ang = baseAng + offsets[k]; break; }
+          }
+          if (ang === null) {
+            /* 맞는 자리가 없으면 간격만 지키며 배치 (장애물과 살짝 겹쳐도 허용) */
+            for (var k2 = 0; k2 < offsets.length; k2++) {
+              var cand = baseAng + offsets[k2];
+              var ok = true;
+              for (var i2 = 0; i2 < usedAngles.length; i2++) {
+                var dd = Math.abs(cand - usedAngles[i2]) % (Math.PI * 2);
+                if (dd > Math.PI) dd = Math.PI * 2 - dd;
+                if (dd < 0.42) { ok = false; break; }
+              }
+              if (ok) { ang = cand; break; }
+            }
           }
           if (ang === null) continue; /* 이 자리는 건너뜀 — 겹쳐서 배치하지 않음 */
           usedAngles.push(ang);
