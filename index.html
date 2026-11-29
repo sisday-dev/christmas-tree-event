@@ -33,25 +33,23 @@
         z-index: 5;
       }
       .title-block { text-align: center; text-shadow: 0 2px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
-      .title-block h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff7e0; }
-      .title-block p { margin: 2px 0 0; font-size: 11px; color: #c8d2de; }
+      .title-block h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #fff7e0; }
+      .title-block p { margin: 1px 0 0; font-size: 10px; color: #c8d2de; }
       .counter-card {
-        margin-top: 8px;
-        width: min(92vw, 380px);
-        background: rgba(8, 15, 28, 0.74);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 14px;
-        padding: 8px 14px 9px;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
+        margin-top: 6px;
+        width: min(92vw, 320px);
+        background: rgba(8, 15, 28, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 6px 12px 7px;
         pointer-events: auto;
       }
       .counter-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
-      #count-num { font-size: 30px; font-weight: 800; line-height: 1; color: #ffd968; font-variant-numeric: tabular-nums; }
-      .counter-goal { font-size: 16px; color: #aeb9c6; font-weight: 600; }
-      .counter-label { text-align: center; font-size: 10.5px; color: #93a3b5; margin-top: 1px; }
+      #count-num { font-size: 26px; font-weight: 800; line-height: 1; color: #ffd968; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+      .counter-goal { font-size: 14px; color: #aeb9c6; font-weight: 600; }
+      .counter-label { text-align: center; font-size: 10px; color: #93a3b5; margin-top: 1px; }
       .progress {
-        margin-top: 7px; height: 8px; border-radius: 6px;
+        margin-top: 5px; height: 6px; border-radius: 6px;
         background: rgba(255,255,255,0.13);
         position: relative; overflow: hidden;
       }
@@ -65,11 +63,11 @@
         position: absolute; inset: 0;
         background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(4,8,16,.55) calc(10% - 1px), rgba(4,8,16,.55) 10%);
       }
-      .gauge { margin-top: 6px; text-align: center; font-size: 13px; font-weight: 600; color: #f0e7cf; }
+      .gauge { margin-top: 4px; text-align: center; font-size: 12px; font-weight: 600; color: #f0e7cf; }
       .gauge b { color: #ffd968; }
-      .mychip { margin-top: 4px; text-align: center; font-size: 11.5px; color: #aeb9c6; }
+      .mychip { margin-top: 2px; text-align: center; font-size: 11px; color: #aeb9c6; }
       .mychip b { color: #ffd968; }
-      .conn { margin-top: 2px; text-align: center; font-size: 10px; color: #7e8fa3; }
+      .conn { margin-top: 1px; text-align: center; font-size: 9px; color: #7e8fa3; }
       .conn .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5b6b7d; margin-right: 4px; vertical-align: 1px; }
       .conn.on .dot { background: #57d977; }
 
@@ -251,8 +249,23 @@
       #err-overlay[hidden] { display: none; }
 
       @media (min-width: 720px) {
-        .title-block h1 { font-size: 27px; }
-        #count-num { font-size: 44px; }
+        .title-block h1 { font-size: 22px; }
+        #count-num { font-size: 36px; }
+      }
+      /* 가로(짧은) 화면: 상단 HUD를 최대한 얇게 — 트리가 보이도록 */
+      @media (max-height: 500px) {
+        .hud-top { padding-top: calc(env(safe-area-inset-top, 0px) + 4px); }
+        .title-block p { display: none; }
+        .title-block h1 { font-size: 14px; }
+        .counter-card { margin-top: 4px; padding: 4px 10px 5px; width: min(92vw, 300px); }
+        #count-num { font-size: 20px; }
+        .counter-goal { font-size: 12px; }
+        .counter-label { display: none; }
+        .progress { margin-top: 4px; height: 5px; }
+        .gauge { font-size: 11px; margin-top: 3px; }
+        .mychip { font-size: 10px; margin-top: 1px; }
+        .conn { display: none; }
+        body.test-mode .hud-top { top: 30px; }
       }
     </style>
   </head>
