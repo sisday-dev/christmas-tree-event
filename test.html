@@ -1397,13 +1397,13 @@
         if (kind === 'solo') {
           grp.add(makePerson(1.35, coat));
         } else if (kind === 'family') {
-          var a = makePerson(1.35, coat); a.position.x = -0.55; grp.add(a);
+          var a = makePerson(1.35, coat); a.position.x = -0.85; grp.add(a);
           var c = makePerson(0.84, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
-          c.position.x = 0.55; grp.add(c);
+          c.position.x = 0.85; grp.add(c);
         } else {
-          var p1 = makePerson(1.35, coat); p1.position.x = -0.55; grp.add(p1);
+          var p1 = makePerson(1.35, coat); p1.position.x = -0.85; grp.add(p1);
           var p2 = makePerson(1.35, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
-          p2.position.x = 0.55; grp.add(p2);
+          p2.position.x = 0.85; grp.add(p2);
         }
         var sx = Math.cos(ang) * r0, sz = Math.sin(ang) * r0;
         var tx = Math.cos(ang) * VISIT_VIEW_R, tz = Math.sin(ang) * VISIT_VIEW_R;
@@ -1428,17 +1428,25 @@
       /* 완공 소집: 트리 주위를 빙 둘러 12그룹까지 채움 (2인 그룹 위주, 약 20명) */
       function gatherCompletionVisitors() {
         var target = 12, slots = 12;
-        var offsets = [0, 0.18, -0.18, 0.36, -0.36, 0.54, -0.54];
+        var offsets = [0, 0.18, -0.18, 0.36, -0.36];
+        var usedAngles = visitors.map(function (v) { return v.angle; });
+        function angFree(a) {
+          if (!angleClear(a)) return false;
+          for (var i = 0; i < usedAngles.length; i++) {
+            var d = Math.abs(a - usedAngles[i]) % (Math.PI * 2);
+            if (d > Math.PI) d = Math.PI * 2 - d;
+            if (d < 0.5) return false; /* 이미 배치된 그룹과 0.5rad(약 29°) 이상 떨어지게 */
+          }
+          return true;
+        }
         for (var i = 0; i < slots && visitors.length < target; i++) {
           var baseAng = (i / slots) * Math.PI * 2;
-          var ang = baseAng;
-          if (!angleClear(ang)) {
-            var found = false;
-            for (var k = 1; k < offsets.length; k++) {
-              if (angleClear(baseAng + offsets[k])) { ang = baseAng + offsets[k]; found = true; break; }
-            }
-            if (!found) ang = baseAng;
+          var ang = null;
+          for (var k = 0; k < offsets.length; k++) {
+            if (angFree(baseAng + offsets[k])) { ang = baseAng + offsets[k]; break; }
           }
+          if (ang === null) continue; /* 이 자리는 건너뜀 — 겹쳐서 배치하지 않음 */
+          usedAngles.push(ang);
           var before = visitors.length;
           spawnVisitorGroup(true, ang, true);
           if (visitors.length === before) break;
