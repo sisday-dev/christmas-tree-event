@@ -252,6 +252,20 @@
         .title-block h1 { font-size: 22px; }
         #count-num { font-size: 36px; }
       }
+      /* 세로(좁은) 화면 — 모바일 세로 모드: 상단 카드를 더 작고 가볍게, 트리가 보이도록 */
+      @media (max-width: 600px) {
+        .hud-top { padding-left: 12px; padding-right: 12px; }
+        .title-block h1 { font-size: 15px; }
+        .title-block p { display: none; }
+        .counter-card { width: min(62vw, 220px); padding: 5px 10px 6px; }
+        #count-num { font-size: 22px; }
+        .counter-goal { font-size: 12px; }
+        .counter-label { display: none; }
+        .progress { margin-top: 4px; height: 5px; }
+        .gauge { font-size: 11px; margin-top: 3px; }
+        .mychip { display: none; }
+        .conn { display: none; }
+      }
       /* 가로(짧은) 화면: 상단 HUD를 최대한 얇게 — 트리가 보이도록 */
       @media (max-height: 500px) {
         .hud-top { padding-top: calc(env(safe-area-inset-top, 0px) + 4px); }
