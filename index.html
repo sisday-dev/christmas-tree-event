@@ -1236,7 +1236,7 @@
         el.addEventListener('pointerdown', function (e) {
           ensureAudio();
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-          orbit.auto = false; orbit.interacted = true;
+          /* 탭(클릭)만으로는 자동 회전을 끄지 않음 — 드래그할 때만 끔 */
           if (pointers.size === 1) lastTap = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
           try { el.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
         });
@@ -1250,7 +1250,11 @@
             orbit.tPol -= dy * 0.0038;
             if (orbit.tPol < 0.82) orbit.tPol = 0.82;
             if (orbit.tPol > 1.52) orbit.tPol = 1.52;
-            if (lastTap) lastTap.moved += Math.abs(dx) + Math.abs(dy);
+            if (lastTap) {
+              lastTap.moved += Math.abs(dx) + Math.abs(dy);
+              /* 실제로 드래그한 경우에만 자동 회전 중단 */
+              if (lastTap.moved > 9) { orbit.auto = false; orbit.interacted = true; }
+            }
           } else if (pointers.size === 2) {
             var pts = Array.from(pointers.values());
             var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
@@ -1383,6 +1387,13 @@
           walkPhase: Math.random() * 6,
           stay: state.completed || !!force
         });
+        renderer.shadowMap.needsUpdate = true;
+      }
+      /* 구경꾼 전부 제거 (테스트 초기화용 — 완공 stayer도 함께 사라짐) */
+      function clearVisitors() {
+        if (!scene) return;
+        for (var i = 0; i < visitors.length; i++) scene.remove(visitors[i].grp);
+        visitors.length = 0;
         renderer.shadowMap.needsUpdate = true;
       }
       /* 완공 소집: 최대 6그룹까지 채움 (기존 max보다 1 많음) */
@@ -1923,6 +1934,7 @@
           state.count = 0; state.shownCount = 0; state.completed = false; state.ceremonyShown = false;
           state.myToday = 0;
           try { localStorage.removeItem('hh-tree-test-total'); } catch (e) { /* 무시 */ }
+          clearVisitors();
           setCount(0); renderCount(); renderTouchBtn();
           toast('테스트 카운트를 0으로 초기화했어요.');
         });
