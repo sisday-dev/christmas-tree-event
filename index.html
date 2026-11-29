@@ -27,31 +27,31 @@
       /* ---------- 상단 HUD ---------- */
       .hud-top {
         position: fixed; left: 0; right: 0; top: 0;
-        padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 0;
+        padding: calc(env(safe-area-inset-top, 0px) + 8px) 16px 0;
         pointer-events: none;
         display: flex; flex-direction: column; align-items: center;
         z-index: 5;
       }
       .title-block { text-align: center; text-shadow: 0 2px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
-      .title-block h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #fff7e0; }
-      .title-block p { margin: 3px 0 0; font-size: 12.5px; color: #c8d2de; }
+      .title-block h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff7e0; }
+      .title-block p { margin: 2px 0 0; font-size: 11px; color: #c8d2de; }
       .counter-card {
-        margin-top: 10px;
+        margin-top: 8px;
         width: min(92vw, 380px);
         background: rgba(8, 15, 28, 0.74);
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 14px;
-        padding: 10px 16px 12px;
+        padding: 8px 14px 9px;
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
         pointer-events: auto;
       }
       .counter-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
-      #count-num { font-size: 38px; font-weight: 800; line-height: 1; color: #ffd968; font-variant-numeric: tabular-nums; }
+      #count-num { font-size: 30px; font-weight: 800; line-height: 1; color: #ffd968; font-variant-numeric: tabular-nums; }
       .counter-goal { font-size: 16px; color: #aeb9c6; font-weight: 600; }
-      .counter-label { text-align: center; font-size: 11.5px; color: #93a3b5; margin-top: 2px; }
+      .counter-label { text-align: center; font-size: 10.5px; color: #93a3b5; margin-top: 1px; }
       .progress {
-        margin-top: 9px; height: 10px; border-radius: 6px;
+        margin-top: 7px; height: 8px; border-radius: 6px;
         background: rgba(255,255,255,0.13);
         position: relative; overflow: hidden;
       }
@@ -65,11 +65,11 @@
         position: absolute; inset: 0;
         background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(4,8,16,.55) calc(10% - 1px), rgba(4,8,16,.55) 10%);
       }
-      .gauge { margin-top: 8px; text-align: center; font-size: 14px; font-weight: 600; color: #f0e7cf; }
+      .gauge { margin-top: 6px; text-align: center; font-size: 13px; font-weight: 600; color: #f0e7cf; }
       .gauge b { color: #ffd968; }
-      .mychip { margin-top: 5px; text-align: center; font-size: 12.5px; color: #aeb9c6; }
+      .mychip { margin-top: 4px; text-align: center; font-size: 11.5px; color: #aeb9c6; }
       .mychip b { color: #ffd968; }
-      .conn { margin-top: 3px; text-align: center; font-size: 11px; color: #7e8fa3; }
+      .conn { margin-top: 2px; text-align: center; font-size: 10px; color: #7e8fa3; }
       .conn .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5b6b7d; margin-right: 4px; vertical-align: 1px; }
       .conn.on .dot { background: #57d977; }
 
@@ -120,6 +120,59 @@
         opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
       }
       #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ---------- 마일스톤 옆쪽 토스트 (우측 상단, 음소거 버튼 아래) ---------- */
+      #milestone-toast {
+        position: fixed; z-index: 35; right: 12px;
+        top: calc(env(safe-area-inset-top, 0px) + 68px);
+        width: min(72vw, 250px);
+        background: rgba(10, 18, 32, 0.94);
+        border: 1px solid rgba(255, 217, 104, 0.55);
+        border-radius: 12px; padding: 10px 14px;
+        opacity: 0; pointer-events: none;
+        transition: opacity .3s ease;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      }
+      #milestone-toast.show { opacity: 1; }
+      #milestone-toast b { display: block; font-size: 15px; font-weight: 800; color: #ffd968; }
+      #milestone-toast span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: #f0e7cf; }
+      body.test-mode #milestone-toast { top: calc(env(safe-area-inset-top, 0px) + 104px); }
+
+      /* ---------- 우측 참여자 통계 패널 ---------- */
+      #stats-panel {
+        position: fixed; z-index: 6; right: 12px; top: 140px;
+        width: min(72vw, 230px); max-height: 52vh; overflow-y: auto;
+        background: rgba(8, 15, 28, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px; padding: 12px 14px;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        color: #e8eef5;
+      }
+      #stats-panel .stats-head { font-size: 13.5px; font-weight: 800; color: #ffd968; margin-bottom: 8px; text-align: center; }
+      #stats-list { margin: 0; padding: 0; list-style: none; }
+      #stats-list li { display: flex; align-items: baseline; gap: 6px; font-size: 13px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      #stats-list li:last-child { border-bottom: none; }
+      #stats-list .s-rank { color: #93a3b5; font-variant-numeric: tabular-nums; }
+      #stats-list .s-nick { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #stats-list .s-count { color: #ffd968; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .stats-note { margin: 8px 0 0; font-size: 11.5px; color: #93a3b5; text-align: center; }
+      #stats-fab {
+        position: fixed; z-index: 8; right: 12px;
+        top: calc(env(safe-area-inset-top, 0px) + 68px);
+        border: 1px solid rgba(255,255,255,0.25); background: rgba(8, 15, 28, 0.78);
+        color: #ffe9a8; font-size: 12.5px; font-weight: 700;
+        border-radius: 999px; padding: 8px 12px;
+      }
+      body.test-mode #stats-fab { top: calc(env(safe-area-inset-top, 0px) + 104px); }
+      body.test-mode #stats-panel { top: 176px; }
+      @media (min-width: 900px) {
+        #stats-fab { display: none; }
+      }
+      @media (max-width: 899px) {
+        #stats-panel { display: none; top: 120px; }
+        #stats-panel.open { display: block; }
+        body.test-mode #stats-panel.open { top: 156px; }
+      }
 
       /* ---------- 테스트 모드 (test.html 전용) ---------- */
       #test-badge {
@@ -226,6 +279,13 @@
       <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
     </button>
 
+    <aside id="stats-panel" aria-label="참여자 통계">
+      <div class="stats-head">👥 참여자 TOP 10</div>
+      <ol id="stats-list"></ol>
+      <p class="stats-note" id="stats-note">불러오는 중…</p>
+    </aside>
+    <button id="stats-fab" type="button" aria-label="참여자 통계 보기">👥 참여자</button>
+
     <div class="hud-bottom">
       <p class="drag-hint">트리를 손가락으로 돌려 360° 둘러보세요 · 트리를 톡 누르거나 아래 버튼을 누르면 장식이 달려요</p>
       <button id="touch-btn" type="button">트리 터치하기</button>
@@ -243,13 +303,7 @@
       </div>
     </div>
 
-    <div id="milestone" class="overlay" hidden>
-      <div class="card">
-        <h2 id="milestone-title">100회 달성!</h2>
-        <p id="milestone-text"></p>
-        <button class="primary-btn" id="milestone-ok" type="button">확인</button>
-      </div>
-    </div>
+    <div id="milestone-toast" role="status"></div>
 
     <div id="complete" class="overlay" hidden>
       <div class="card">
@@ -1063,6 +1117,43 @@
       }
 
       var lastOrnShown = -1, lastStage = -1;
+      /* ---------- 장식 등장 반짝임 (스프라이트, 0.5초) ---------- */
+      var sparkleTex = null, sparkles = [];
+      function getSparkleTex() {
+        if (sparkleTex) return sparkleTex;
+        sparkleTex = makeCanvas(64, 64, function (g) {
+          var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.35, 'rgba(255,217,104,0.9)');
+          grad.addColorStop(1, 'rgba(255,217,104,0)');
+          g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+        });
+        return sparkleTex;
+      }
+      function spawnSparkle(worldPos) {
+        if (!scene) return;
+        var mat = new THREE.SpriteMaterial({ map: getSparkleTex(), color: 0xffd968, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false });
+        var s = new THREE.Sprite(mat);
+        s.position.copy(worldPos);
+        s.scale.setScalar(0.3);
+        scene.add(s);
+        sparkles.push({ spr: s, bornAt: performance.now() });
+      }
+      function updateSparkles(nowMs) {
+        for (var i = sparkles.length - 1; i >= 0; i--) {
+          var sp = sparkles[i];
+          var p = (nowMs - sp.bornAt) / 500;
+          if (p >= 1) {
+            scene.remove(sp.spr);
+            sp.spr.material.dispose();
+            sparkles.splice(i, 1);
+          } else {
+            sp.spr.scale.setScalar(0.3 + p * 0.9);
+            sp.spr.material.opacity = 1 - p;
+          }
+        }
+      }
+
       function applyVisuals(nowMs) {
         var vc = visualCount();
         /* 장식 */
@@ -1071,8 +1162,12 @@
           var from = Math.max(0, lastOrnShown);
           for (var i = 0; i < ornMeshes.length; i++) {
             var m = ornMeshes[i];
-            if (i < target && m.userData.bornAt < 0) m.userData.bornAt = nowMs + Math.max(0, i - from) * 55;
-            if (i >= target) { m.userData.bornAt = -1; m.scale.setScalar(0.0001); }
+            if (i < target && m.userData.bornAt < 0) {
+              m.userData.bornAt = nowMs + Math.max(0, i - from) * 55;
+              m.userData.sparkleAt = m.userData.bornAt;
+              m.userData.sparkled = false;
+            }
+            if (i >= target) { m.userData.bornAt = -1; m.userData.sparkleAt = -1; m.userData.sparkled = false; m.scale.setScalar(0.0001); }
           }
           lastOrnShown = target;
         }
@@ -1179,7 +1274,6 @@
       var VISIT_VIEW_R = 16;     /* 구경 위치 반경 — 정원 밖(정원 링 14.2 밖), 관목 띠(10.4~13.5) 완전 회피 */
       var VISIT_SPAWN_R_MIN = 24, VISIT_SPAWN_R_MAX = 27; /* 광장 가장자리 */
       var VISIT_SPEED = 1.25;    /* 이동 속도 (단위/초) */
-      var VISIT_MAX_GROUPS = 2;
       /* 피해야 할 각도: 벤치(반경 15.8, 각도 0.5+k*72°)·가로등(반경 17.5, 0.26+k*60°)·소나무(약 반경 14) */
       var VISIT_BLOCKED = (function () {
         var arr = [];
@@ -1212,41 +1306,58 @@
         var coatMat = new THREE.MeshStandardMaterial({ color: coatColor, roughness: 0.9 });
         var skinMat = new THREE.MeshStandardMaterial({ color: VISIT_SKINS[(Math.random() * VISIT_SKINS.length) | 0], roughness: 0.8 });
         var darkMat = new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.9 });
-        var legL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.55, 8), darkMat);
-        legL.position.set(-0.13, 0.275, 0); g.add(legL);
-        var legR = legL.clone(); legR.position.x = 0.13; g.add(legR);
-        var coat = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.85, 10), coatMat);
-        coat.position.y = 0.98; g.add(coat);
-        var shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 10), coatMat);
-        shoulder.position.y = 1.38; shoulder.scale.set(1, 0.62, 1); g.add(shoulder);
-        var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 14, 12), skinMat);
-        head.position.y = 1.62; g.add(head);
-        var hat = new THREE.Mesh(new THREE.ConeGeometry(0.23, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0xa93226, roughness: 0.9 }));
+        var cheekMat = new THREE.MeshStandardMaterial({ color: 0xf1948a, roughness: 0.9 });
+        var eyeMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.4 });
+        var legL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.5, 8), darkMat);
+        legL.position.set(-0.12, 0.25, 0); g.add(legL);
+        var legR = legL.clone(); legR.position.x = 0.12; g.add(legR);
+        var coat = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.36, 0.8, 10), coatMat);
+        coat.position.y = 0.9; g.add(coat);
+        var shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), coatMat);
+        shoulder.position.y = 1.28; shoulder.scale.set(1, 0.62, 1); g.add(shoulder);
+        /* 큰 머리 (치비 비율) + 볼터치 + 눈 + 방울 모자 */
+        var head = new THREE.Mesh(new THREE.SphereGeometry(0.27, 14, 12), skinMat);
+        head.position.y = 1.6; g.add(head);
+        var cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), cheekMat);
+        cheekL.position.set(-0.13, 1.55, 0.21); g.add(cheekL);
+        var cheekR = cheekL.clone(); cheekR.position.x = 0.13; g.add(cheekR);
+        var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), eyeMat);
+        eyeL.position.set(-0.09, 1.64, 0.25); g.add(eyeL);
+        var eyeR = eyeL.clone(); eyeR.position.x = 0.09; g.add(eyeR);
+        var hat = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.36, 10), new THREE.MeshStandardMaterial({ color: 0xa93226, roughness: 0.9 }));
         hat.position.y = 1.86; g.add(hat);
-        var scarf = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 14), new THREE.MeshStandardMaterial({ color: 0xf4d03f, roughness: 0.9 }));
-        scarf.position.y = 1.44; scarf.rotation.x = Math.PI / 2; g.add(scarf);
+        var pom = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 }));
+        pom.position.y = 2.06; g.add(pom);
+        var scarf = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.06, 8, 14), new THREE.MeshStandardMaterial({ color: 0xf4d03f, roughness: 0.9 }));
+        scarf.position.y = 1.38; scarf.rotation.x = Math.PI / 2; g.add(scarf);
         g.traverse(function (m) { if (m.isMesh) m.castShadow = true; });
         g.scale.setScalar(scale);
         return g;
       }
-      function spawnVisitorGroup() {
-        if (!scene || visitors.length >= VISIT_MAX_GROUPS) return;
+      /* 완공 진행률 (0~1) — 구경꾼 빈도·규모·구성에 반영 */
+      function visitProgress() { return Math.min(1, state.count / GOAL); }
+      function spawnVisitorGroup(force) {
+        if (!scene) return;
+        var maxG = 2 + Math.floor(visitProgress() * 3);
+        if (!force && visitors.length >= maxG) return;
         var ang = pickVisitorAngle();
         var r0 = VISIT_SPAWN_R_MIN + Math.random() * (VISIT_SPAWN_R_MAX - VISIT_SPAWN_R_MIN);
+        var p = visitProgress();
+        var soloP = 0.55 - p * 0.25, familyP = 0.30 + p * 0.15;
         var roll = Math.random();
-        var kind = roll < 0.55 ? 'solo' : (roll < 0.85 ? 'family' : 'pair');
+        var kind = roll < soloP ? 'solo' : (roll < soloP + familyP ? 'family' : 'pair');
         var grp = new THREE.Group();
         var coat = VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0];
         if (kind === 'solo') {
-          grp.add(makePerson(1, coat));
+          grp.add(makePerson(1.35, coat));
         } else if (kind === 'family') {
-          var a = makePerson(1, coat); a.position.x = -0.42; grp.add(a);
-          var c = makePerson(0.62, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
-          c.position.x = 0.42; grp.add(c);
+          var a = makePerson(1.35, coat); a.position.x = -0.55; grp.add(a);
+          var c = makePerson(0.84, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
+          c.position.x = 0.55; grp.add(c);
         } else {
-          var p1 = makePerson(1, coat); p1.position.x = -0.45; grp.add(p1);
-          var p2 = makePerson(1, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
-          p2.position.x = 0.45; grp.add(p2);
+          var p1 = makePerson(1.35, coat); p1.position.x = -0.55; grp.add(p1);
+          var p2 = makePerson(1.35, VISIT_COATS[(Math.random() * VISIT_COATS.length) | 0]);
+          p2.position.x = 0.55; grp.add(p2);
         }
         var sx = Math.cos(ang) * r0, sz = Math.sin(ang) * r0;
         var tx = Math.cos(ang) * VISIT_VIEW_R, tz = Math.sin(ang) * VISIT_VIEW_R;
@@ -1256,16 +1367,29 @@
           grp: grp, angle: ang,
           fromX: sx, fromZ: sz, toX: tx, toZ: tz,
           state: 'in', t: 0, lookTime: 6 + Math.random() * 6, lookBase: 0,
-          walkPhase: Math.random() * 6
+          walkPhase: Math.random() * 6,
+          stay: state.completed || !!force
         });
         renderer.shadowMap.needsUpdate = true;
+      }
+      /* 완공 소집: 최대 6그룹까지 채움 (기존 max보다 1 많음) */
+      function gatherCompletionVisitors() {
+        var guard = 0;
+        while (visitors.length < 6 && guard < 12) {
+          guard++;
+          var before = visitors.length;
+          spawnVisitorGroup(true);
+          if (visitors.length === before) break;
+        }
+        visitors.forEach(function (v) { if (v.state === 'look') v.stay = true; });
       }
       function scheduleNextVisitor(delayMs) {
         if (visitorTimer) clearTimeout(visitorTimer);
         visitorTimer = setTimeout(function () {
           visitorTimer = null;
           spawnVisitorGroup();
-          scheduleNextVisitor(20000 + Math.random() * 20000);
+          var base = 20000 * (1 - visitProgress() * 0.6);
+          scheduleNextVisitor(base + Math.random() * base);
         }, delayMs);
       }
       function startVisitorScheduler() {
@@ -1289,12 +1413,13 @@
             var step = VISIT_SPEED * dt;
             faceTowards(v.grp, gx, gz);
             v.walkPhase += dt * 9;
-            v.grp.position.y = Math.abs(Math.sin(v.walkPhase)) * 0.05;
+            v.grp.position.y = Math.abs(Math.sin(v.walkPhase)) * 0.07;
             if (dist <= step) {
               v.grp.position.set(gx, 0, gz);
               if (v.state === 'in') {
                 v.state = 'look'; v.t = 0;
                 v.lookBase = Math.atan2(0 - gx, 0 - gz);
+                v.stay = v.stay || state.completed;
               } else {
                 scene.remove(v.grp); visitors.splice(i, 1);
               }
@@ -1306,7 +1431,7 @@
           } else if (v.state === 'look') {
             v.t += dt;
             v.grp.rotation.y = v.lookBase + Math.sin(v.t * 0.5) * 0.18;
-            if (v.t >= v.lookTime) { v.state = 'out'; }
+            if (v.t >= v.lookTime && !v.stay) { v.state = 'out'; }
           }
         }
         if (anyMoving) renderer.shadowMap.needsUpdate = true;
@@ -1343,9 +1468,14 @@
               if (p < 0) p = 0;
               if (p >= 1) { if (m.scale.x !== m.userData.baseScale) m.scale.setScalar(m.userData.baseScale); }
               else { m.scale.setScalar(Math.max(0.0001, easeOutBack(p) * m.userData.baseScale)); anyAnimating = true; }
+              if (m.userData.sparkleAt >= 0 && !m.userData.sparkled && nowMs >= m.userData.sparkleAt) {
+                m.userData.sparkled = true;
+                spawnSparkle(m.getWorldPosition(new THREE.Vector3()));
+              }
             }
             m.rotation.y += dt * 0.15;
           }
+          updateSparkles(nowMs);
           if (anyAnimating) renderer.shadowMap.needsUpdate = true;
           if (topStar) topStar.rotation.y += dt * (state.completed ? 0.7 : 0.18);
 
@@ -1537,6 +1667,51 @@
           if (typeof total === 'number' && total !== state.count) setCount(total);
           try { localStorage.setItem('hh-tree-last-total', String(state.count)); } catch (e) { /* 무시 */ }
         }).catch(function () { /* 다음 폴링/실시간에서 복구 */ });
+        refreshStats();
+      }
+
+      /* ---------- 참여자 통계 패널 (닉네임 + 클릭 횟수, 상위 10명) ---------- */
+      var lastStatsAt = 0;
+      function fetchParticipantStats() {
+        return fetchT(SB_URL + '/rest/v1/touches?select=nickname&limit=1000', { headers: sbHeaders() })
+          .then(function (res) { if (!res.ok) throw new Error('touches'); return res.json(); })
+          .then(function (rows) {
+            var counts = {}, order = [];
+            (rows || []).forEach(function (r) {
+              var n = (r && r.nickname ? String(r.nickname) : '').trim();
+              if (!n) return;
+              if (!counts[n]) { counts[n] = 0; order.push(n); }
+              counts[n]++;
+            });
+            var arr = order.map(function (n) { return { nick: n, count: counts[n] }; });
+            arr.sort(function (a, b) { return b.count - a.count; });
+            return arr.slice(0, 10);
+          })
+          .catch(function () { return null; });
+      }
+      function renderStats(list) {
+        var ol = $('stats-list'), note = $('stats-note');
+        if (!ol || !note) return;
+        ol.innerHTML = '';
+        if (TEST_MODE) { note.textContent = '테스트 모드에서는 참여자 통계를 표시하지 않아요.'; return; }
+        if (!list) { note.textContent = '통계를 불러오지 못했어요.'; return; }
+        if (!list.length) { note.textContent = '아직 참여자가 없어요.'; return; }
+        note.textContent = '';
+        list.forEach(function (p, i) {
+          var li = document.createElement('li');
+          var rank = document.createElement('span'); rank.className = 's-rank'; rank.textContent = (i + 1) + '.';
+          var nick = document.createElement('span'); nick.className = 's-nick'; nick.textContent = p.nick;
+          var cnt = document.createElement('span'); cnt.className = 's-count'; cnt.textContent = p.count + '회';
+          li.appendChild(rank); li.appendChild(nick); li.appendChild(cnt);
+          ol.appendChild(li);
+        });
+      }
+      function refreshStats(force) {
+        if (TEST_MODE) { renderStats(null); return; }
+        var now = Date.now();
+        if (!force && now - lastStatsAt < 30000) return;
+        lastStatsAt = now;
+        fetchParticipantStats().then(renderStats);
       }
 
       /* ============================================================
@@ -1586,14 +1761,23 @@
       }
 
       var milestoneTimer = null;
-      function showMilestone(h) {
-        $('milestone-title').textContent = h + '회 달성!';
-        $('milestone-text').textContent = h === 100
-          ? '주민들의 터치가 100회를 넘었어요. 트리에 불이 들어오기 시작합니다.'
-          : '전구가 한 단계 더 켜졌어요. 완공까지 함께 달려요!';
-        $('milestone').hidden = false;
+      function showSideToast(title, text) {
+        var el = $('milestone-toast');
+        el.innerHTML = '';
+        var b = document.createElement('b');
+        b.textContent = title;
+        var s = document.createElement('span');
+        s.textContent = text;
+        el.appendChild(b);
+        el.appendChild(s);
+        el.classList.add('show');
         if (milestoneTimer) clearTimeout(milestoneTimer);
-        milestoneTimer = setTimeout(function () { $('milestone').hidden = true; }, 5000);
+        milestoneTimer = setTimeout(function () { el.classList.remove('show'); }, 3800);
+      }
+      function showMilestone(h) {
+        showSideToast(h + '회 달성!', h === 100
+          ? '주민들의 터치가 100회를 넘었어요. 트리에 불이 들어오기 시작합니다.'
+          : '전구가 한 단계 더 켜졌어요. 완공까지 함께 달려요!');
       }
 
       var countReady = false; /* 첫 조회로 인한 점프에는 마일스톤 팝업을 띄우지 않음 */
@@ -1603,6 +1787,9 @@
         var prev = state.count;
         state.count = n;
         renderCount();
+        /* 장식이 새로 달렸으면 토스트로 알려줌 (10클릭당 1개, 배수는 합쳐서 한 번) */
+        var prevOrn = ornamentCountFor(prev), newOrn = ornamentCountFor(n);
+        if (newOrn > prevOrn && countReady) toast('+' + (newOrn - prevOrn) + ' 장식 달렸어요!');
         /* 100 단위 마일스톤 (내 터치든 남의 터치든 방금 넘었으면 축하) */
         var crossed = Math.floor(n / 100) > Math.floor(prev / 100);
         if (crossed && n < GOAL && countReady) showMilestone(Math.floor(n / 100) * 100);
@@ -1616,8 +1803,13 @@
         playFanfare();
         if (!state.ceremonyShown) {
           state.ceremonyShown = true;
-          showCompletion();
+          /* 불 켜진 트리를 먼저 보여주고, 오버레이는 3.5초 뒤에 */
+          showSideToast('🎄 트리 완공!', '꼭대기 별과 전구가 모두 켜졌어요.');
+          setTimeout(function () { if (state.ceremonyShown) showCompletion(); }, 3500);
         }
+        /* 완공: 구경 중이던 그룹은 머무르고, 아바타 대거 소집 (최대 6그룹) */
+        visitors.forEach(function (v) { if (v.state === 'look') v.stay = true; });
+        gatherCompletionVisitors();
       }
 
       function showCompletion() {
@@ -1799,12 +1991,7 @@
         renderCount();
         if (state.count > 0) { state.shownCount = state.count; renderCount(); }
 
-        /* 날짜 고정 점등식: 열자마자 완공 연출 */
-        if (DATE_FORCED) {
-          setTimeout(function () {
-            if (!state.ceremonyShown) { state.ceremonyShown = true; showCompletion(); }
-          }, 1200);
-        }
+        /* 날짜 고정 점등식: onCompleted에서 사이드 토스트 + 3.5초 뒤 오버레이로 처리 */
 
         if (TEST_MODE) {
           state.nickname = '테스트';
@@ -1813,11 +2000,13 @@
           countReady = true;
           setupTestUI();
           renderCount();
+          renderStats(null);
           var conn = $('conn-status');
           if (conn) $('conn-text').textContent = '테스트 모드 · 로컬 카운터';
         } else {
           refreshTotal();
           connectRealtime();
+          refreshStats(true);
           setInterval(function () { if (document.visibilityState === 'visible') refreshTotal(); }, 30000);
           document.addEventListener('visibilitychange', function () {
             if (document.visibilityState === 'visible') refreshTotal();
@@ -1825,10 +2014,12 @@
           if (!state.nickname) setTimeout(openNickModal, 700);
         }
 
+        var statsFab = $('stats-fab');
+        if (statsFab) statsFab.addEventListener('click', function () { $('stats-panel').classList.toggle('open'); });
+
         $('touch-btn').addEventListener('click', doTouch);
         $('nick-save').addEventListener('click', saveNickname);
         $('nick-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveNickname(); });
-        $('milestone-ok').addEventListener('click', function () { $('milestone').hidden = true; });
         $('complete-close').addEventListener('click', function () { $('complete').hidden = true; });
 
         var muteBtn = $('mute-btn');
