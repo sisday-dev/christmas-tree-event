@@ -2087,15 +2087,15 @@
           btn.disabled = false;
           if (res.type === 'ok') {
             state.lastTouchAt = Date.now();
-            state.myToday = Math.min(5, state.myToday + 1);
+            state.myToday = Math.min(10, state.myToday + 1);
             saveMyToday();
             if (res.total != null) setCount(res.total);
             else { setCount(state.count + 1); scheduleRefetch(); }
             playJingle();
             try { localStorage.setItem('hh-tree-last-total', String(state.count)); } catch (e) { /* 무시 */ }
           } else if (res.type === 'daily_limit') {
-            state.myToday = 5; saveMyToday(); renderCount();
-            toast('오늘은 5번을 다 쓰셨어요. 내일 다시 와주세요.', 3600);
+            state.myToday = 10; saveMyToday(); renderCount();
+            toast('오늘은 10번을 다 쓰셨어요. 내일 다시 와주세요.', 3600);
           } else if (res.type === 'cooldown') {
             state.lastTouchAt = Date.now();
             toast('잠시만요. 3초 뒤에 다시 터치할 수 있어요.');
