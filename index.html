@@ -2074,8 +2074,8 @@
         if (TEST_MODE) { doTestTouch(); return; }
         if (!state.nickname) { openNickModal(); return; }
         var now = Date.now();
-        if (now - state.lastTouchAt < 3000) {
-          toast('잠시만요. 3초 뒤에 다시 터치할 수 있어요.');
+        if (now - state.lastTouchAt < 1000) {
+          toast('잠시만요. 1초 뒤에 다시 터치할 수 있어요.');
           return;
         }
         if (state.pending) return;
@@ -2098,7 +2098,7 @@
             toast('오늘은 10번을 다 쓰셨어요. 내일 다시 와주세요.', 3600);
           } else if (res.type === 'cooldown') {
             state.lastTouchAt = Date.now();
-            toast('잠시만요. 3초 뒤에 다시 터치할 수 있어요.');
+            toast('잠시만요. 1초 뒤에 다시 터치할 수 있어요.');
           } else {
             toast('연결이 잠시 불안정해요. 잠깐 뒤에 다시 눌러 주세요.');
           }
